@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 For You</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(#ff9ecf,#ffd1e8);
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:90%;
+  max-width:350px;
+}
+
+h2{
+  color:#ff1493;
+}
+
+button{
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  margin:10px;
+}
+
+#yes{
+  background:#ff1493;
+  color:white;
+}
+
+#no{
+  background:#aaa;
+  color:white;
+  position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Will you be my Valentine? 💕</h2>
+  <button id="yes">YES 💖</button>
+  <button id="no">no</button>
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo(){
+  noBtn.style.left = Math.random()*80 + "vw";
+  noBtn.style.top = Math.random()*80 + "vh";
+}
+
+document.getElementById("yes").addEventListener("click", ()=>{
+  document.getElementById("song").play();
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(#ff9ecf,#ffd1e8);
+      text-align:center;">
+      <h1 style="color:#ff1493;">
+        💖 I love you Malvika 💖<br><br>
+        Happy Valentine’s Day 🌹
+      </h1>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
